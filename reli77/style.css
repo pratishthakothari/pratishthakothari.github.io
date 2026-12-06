@@ -1,0 +1,486 @@
+/* ---------- Colors ---------- */
+:root {
+  --night: #1c1530;
+  --deep: #2a1f45;
+  --gold: #d6a948;
+  --light-gold: #f1d58f;
+  --parchment: #f6ecd6;
+  --ink: #3a2a1a;
+  --maroon: #7a2633;
+  --brown: #8a6d3b;
+  --green: #3d6b3a;
+}
+
+/* ---------- Page ---------- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: "EB Garamond", Georgia, serif;
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--ink);
+  background-color: var(--night);
+  background-image: radial-gradient(circle at top, var(--deep), var(--night) 70%);
+  background-attachment: fixed;
+}
+
+a {
+  color: var(--maroon);
+}
+
+/* ---------- Sticky nav bar ---------- */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  text-align: center;
+  padding: 12px 10px;
+  background-color: rgba(20, 14, 36, 0.95);
+  border-bottom: 2px solid var(--gold);
+}
+
+nav a {
+  font-family: "Cinzel", serif;
+  color: var(--light-gold);
+  text-decoration: none;
+  letter-spacing: 2px;
+  font-size: 0.72em;
+  margin: 4px 11px;
+  display: inline-block;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* Underline the tab you are on */
+body:has(#overview:target) a[href="#overview"],
+body:has(#sacrifice:target) a[href="#sacrifice"],
+body:has(#desire:target) a[href="#desire"],
+body:has(#wealth:target) a[href="#wealth"],
+body:has(#fasting:target) a[href="#fasting"],
+body:has(#implications:target) a[href="#implications"],
+body:has(#sources:target) a[href="#sources"],
+body:not(:has(section:target)) nav a[href="#overview"] {
+  color: #ffffff;
+  border-bottom: 1px solid var(--gold);
+}
+
+/* ---------- Title banner ---------- */
+header {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: 70px 20px 60px;
+  color: var(--light-gold);
+}
+
+/* Spinning mandala behind the title */
+.mandala {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 600px;
+  height: 600px;
+  margin: -300px 0 0 -300px;
+  border-radius: 50%;
+  background:
+    repeating-conic-gradient(rgba(214, 169, 72, 0.13) 0deg 5deg, transparent 5deg 15deg),
+    repeating-radial-gradient(circle, transparent 0 38px, rgba(214, 169, 72, 0.18) 38px 40px);
+  -webkit-mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+          mask-image: radial-gradient(circle, #000 35%, transparent 70%);
+  animation: spin 90s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+header p,
+header h1 {
+  position: relative;  /* keeps text above the mandala */
+}
+
+.epigraph {
+  font-style: italic;
+  font-size: 1.05em;
+  max-width: 620px;
+  margin: 0 auto;
+  color: var(--gold);
+}
+
+.epigraph span {
+  display: block;
+  font-style: normal;
+  font-size: 0.75em;
+  letter-spacing: 1px;
+  opacity: 0.8;
+}
+
+h1 {
+  font-family: "Cinzel", serif;
+  font-size: 3.3em;
+  line-height: 1.15;
+  margin: 25px 0 15px;
+  color: var(--light-gold);
+  text-shadow: 0 0 25px rgba(214, 169, 72, 0.5);
+}
+
+.subtitle {
+  font-style: italic;
+  font-size: 1.3em;
+  margin: 0;
+}
+
+.author {
+  font-family: "Cinzel", serif;
+  font-size: 0.75em;
+  letter-spacing: 2px;
+  opacity: 0.75;
+}
+
+/* ---------- Sections (parchment panels) ---------- */
+main {
+  max-width: 940px;
+  margin: 0 auto;
+  padding: 0 16px 50px;
+}
+
+/* Only show the clicked section */
+section {
+  display: none;
+  scroll-margin-top: 90px;
+  background-color: var(--parchment);
+  padding: 45px 55px;
+  border: 2px solid var(--gold);
+  outline: 1px solid var(--gold);
+  outline-offset: -10px;
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+}
+
+section:target {
+  display: block;
+}
+
+body:not(:has(section:target)) #overview {
+  display: block;
+}
+
+h2 {
+  font-family: "Cinzel", serif;
+  font-size: 2em;
+  text-align: center;
+  color: var(--maroon);
+  margin: 0;
+  line-height: 1.3;
+}
+
+h3 {
+  font-family: "Cinzel", serif;
+  color: var(--maroon);
+  margin: 35px 0 10px;
+}
+
+h4 {
+  font-family: "Cinzel", serif;
+  color: var(--maroon);
+  margin: 0 0 6px;
+  font-size: 0.95em;
+}
+
+/* Ornament under each heading */
+.divider {
+  text-align: center;
+  color: var(--gold);
+  font-size: 1.6em;
+  margin: 5px 0 25px;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  display: inline-block;
+  width: 90px;
+  height: 1px;
+  background-color: var(--gold);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* Small gold labels on boxes */
+.label {
+  font-family: "Cinzel", serif;
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  color: var(--brown);
+  margin: 0 0 5px;
+  text-transform: uppercase;
+}
+
+.cite {
+  font-size: 0.8em;
+  color: var(--brown);
+  margin: 8px 0 0;
+}
+
+/* ---------- Quotes ---------- */
+blockquote {
+  margin: 20px 0;
+  padding: 14px 22px;
+  font-style: italic;
+  font-size: 1.05em;
+  background-color: rgba(214, 169, 72, 0.15);
+  border-left: 4px solid var(--gold);
+}
+
+blockquote span {
+  display: block;
+  font-style: normal;
+  font-size: 0.75em;
+  color: var(--brown);
+  margin-top: 5px;
+}
+
+blockquote span::before {
+  content: "\2014  ";
+}
+
+/* ---------- Desire -> Harm chain ---------- */
+.chain {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 20px 0;
+}
+
+.link {
+  width: 150px;
+  text-align: center;
+  padding: 14px 8px;
+  border: 2px solid var(--gold);
+  border-radius: 50px;
+  background-color: #fffaf0;
+}
+
+.link p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.85em;
+}
+
+.link .link-word {
+  font-family: "Cinzel", serif;
+  font-size: 1.05em;
+  color: var(--maroon);
+  font-weight: 700;
+}
+
+.link.harm {
+  background-color: var(--maroon);
+  border-color: var(--maroon);
+}
+
+.link.harm p,
+.link.harm .link-word {
+  color: var(--light-gold);
+}
+
+.arrow {
+  color: var(--gold);
+  font-size: 1.6em;
+}
+
+/* ---------- Essay text ---------- */
+section p {
+  text-align: justify;
+  hyphens: auto;
+}
+
+.section-number {
+  text-align: center !important;
+  font-family: "Cinzel", serif;
+  color: var(--gold);
+  letter-spacing: 4px;
+  margin: 0;
+}
+
+/* Large centered pull quotes between paragraphs */
+blockquote.pull {
+  text-align: center;
+  font-size: 1.35em;
+  color: var(--maroon);
+  background: none;
+  border: none;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+  padding: 22px 30px;
+  margin: 35px 40px;
+}
+
+blockquote.pull span {
+  font-size: 0.6em;
+}
+
+/* ---------- Boxes ---------- */
+.thesis,
+.glossary,
+.family,
+.reflect {
+  margin: 30px 0;
+  padding: 20px 26px;
+  border: 1px solid var(--gold);
+  background-color: #fffaf0;
+}
+
+.thesis p,
+.glossary p,
+.family p,
+.reflect p {
+  margin: 0 0 6px;
+}
+
+.thesis {
+  background-color: var(--deep);
+  color: var(--parchment);
+  border: 2px solid var(--gold);
+  font-size: 1.1em;
+  font-style: italic;
+}
+
+.thesis .label {
+  color: var(--gold);
+  font-style: normal;
+}
+
+.glossary {
+  font-size: 0.85em;
+}
+
+.glossary p {
+  text-align: left;
+}
+
+.family {
+  border-left: 6px solid var(--maroon);
+  font-style: italic;
+}
+
+.family .label {
+  font-style: normal;
+}
+
+.reflect {
+  border: 2px dashed var(--gold);
+  font-style: italic;
+}
+
+.reflect p {
+  text-align: center;
+}
+
+/* ---------- Final line ---------- */
+.final {
+  text-align: center;
+  margin: 35px 0;
+  padding: 30px 20px;
+  background: radial-gradient(circle, var(--deep), var(--night));
+  color: var(--parchment);
+  border: 3px double var(--gold);
+}
+
+.final p {
+  margin: 0;
+  text-align: center;
+  font-size: 1.1em;
+}
+
+.final .final-big {
+  font-family: "Cinzel", serif;
+  font-size: 2.2em;
+  color: var(--light-gold);
+  text-shadow: 0 0 20px rgba(214, 169, 72, 0.5);
+}
+
+/* ---------- Sources ---------- */
+.source-list {
+  list-style: none;
+  text-align: left;
+  padding: 0;
+  font-size: 0.9em;
+}
+
+.source-list li {
+  text-align: left;
+  padding: 8px 0 8px 28px;
+  position: relative;
+}
+
+.source-list li::before {
+  content: "\2726";
+  position: absolute;
+  left: 0;
+  color: var(--gold);
+}
+
+/* Primary / secondary headings */
+.source-heading {
+  margin: 30px 0 0;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--gold);
+}
+
+.source-note {
+  font-style: italic;
+  font-size: 0.9em;
+  color: var(--brown);
+  margin: 6px 0 0;
+  text-align: left !important;
+}
+
+/* ---------- Next button ---------- */
+.next {
+  display: block;
+  width: fit-content;
+  margin: 35px auto 0;
+  padding: 10px 26px;
+  font-family: "Cinzel", serif;
+  font-size: 0.8em;
+  letter-spacing: 2px;
+  text-decoration: none;
+  color: var(--light-gold);
+  background-color: var(--maroon);
+  border: 2px solid var(--gold);
+  border-radius: 30px;
+}
+
+.next:hover {
+  background-color: var(--deep);
+}
+
+/* ---------- Footer ---------- */
+footer {
+  text-align: center;
+  font-family: "Cinzel", serif;
+  font-size: 0.75em;
+  letter-spacing: 2px;
+  color: var(--gold);
+  padding: 25px;
+}
+
+/* ---------- Phones ---------- */
+@media (max-width: 650px) {
+  body { font-size: 18px; }
+  h1 { font-size: 2.2em; }
+  section { padding: 30px 22px; }
+  blockquote.pull { margin: 30px 0; padding: 18px 10px; }
+  section p { text-align: left; }
+  .arrow { transform: rotate(90deg); }
+  .divider::before, .divider::after { width: 40px; }
+  nav a { margin: 4px 7px; }
+}
